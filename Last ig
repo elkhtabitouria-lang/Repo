@@ -1,0 +1,59 @@
+Add the following optimization, progression, polish, Stamina Bar, non-pay-to-win Monetization, and Admin Panel ("Admin Abuse") systems cleanly on top of our existing single-place 3D Ragdoll Football game. Centralize all tunable values, quest definitions, sound IDs, Gamepass IDs, Developer Product IDs, and admin lists in the `Config` ModuleScript with zero stubs or "-- TODO" placeholders.
+
+### 1. Mobile & Performance Optimization
+- **Settings / Graphics Toggle:** Add a clean corner Settings panel letting players toggle **Rain Particles**, **Goal Edit Blur/Shake**, and **Ball Trails** off for smooth performance on lower-end mobile devices.
+- **Smart Mobile Controls:** Show/hide mobile touch buttons based on context (e.g., show **Call for Pass / High Pass / Tackle** only during an active match, hide **Kick** when not near/holding the ball) so mobile screens stay clean and uncluttered.
+
+### 2. Core Match Rules & Edge-Case Protection
+- **Out-of-Bounds / Ball Stuck Watchdog:** If the ball glitches through a net, flies out of the stadium, or gets wedged between ragdolled players for more than 2 seconds, smoothly reset it to the nearest safe point / drop-ball.
+- **Anti-Own-Goal & Griefing Protection:** Block teammate stun-locking and prevent intentional own-goal spamming from awarding edit drops or coins.
+- **Clean Network Ownership:** Keep ball physics responsive with smooth ownership handoffs (fast prediction while dribbling, server-authoritative validation on power shots, headers, tackles, and saves).
+
+### 3. Progression, Quests & Party Flow
+- **Ranks / Divisions:** Map each player's **OVR** / **Wins** to tiers (**Bronze → Silver → Gold → Elite → Legend**) displayed on their Player Card and as a clean overhead badge in the lobby.
+- **Rotating Match Quests:** Add 3 quick session challenges (e.g., *Score 1 Header*, *Make 2 Saves*, *Win in Rain/Night*) that reward bonus Coins with live progress tracking and DataStore persistence.
+- **Friend Party / Team Lock:** Let friends select **"Join Red Together"** or **"Join Blue Together"** in the lobby so auto-balancing keeps them on the same squad when kickoff starts.
+
+### 4. Sound Design & First-Match Onboarding
+- **Expanded SFX Hooks (in `Config`):** Add slots for grass footsteps, power-scaled ball kick thump, **post/crossbar clang**, crowd gasp on near-misses, and net swish.
+- **First-Match Hint:** Show a clean, non-intrusive 1-time overhead/HUD keybind hint for the first 10 seconds of a new player's first match (Header, High Pass, Call for Pass, Tackle) and auto-fade it out.
+
+### 5. Non-Pay-to-Win Monetization (`MarketplaceService`)
+- **Strict Fairness Rule:** Never sell Kick Power, Speed, or OP Tackles for Robux. Monetize only **flex, cosmetics, boosts, and convenience**.
+- **Gamepasses (placeholders in `Config`):**
+  - **VIP Broadcast Pass:** Gold name/chat tag, glowing lobby aura, **2x Coins**, exclusive Gold/Special Player Card badge, and access to the elevated VIP balcony overlooking the pitch.
+  - **Custom Goal Edit / Phonk Pack:** Unlocks extra 5-second phonk goal edit tracks + camera styles (*Glitch Shake*, *Orbit Slow-Mo*, *Neon Flash*) that play for the whole server when the owner scores.
+  - **Pro Celebrations / Emotes Pack:** Unlocks knee slide, backflip, dead-flop ragdoll, and trophy lift emotes usable after goals and in the lobby.
+  - **Server Host / Match Control:** Lets the owner choose the next match's weather (**Night Projectors / Rain / Morning**), toggle Golden Goal overtime, or trigger a quick rematch.
+- **Developer Products (placeholders in `Config`):**
+  - **Coin Bundles:** Small (`250`), Medium (`1,000`), and Large (`3,500`) coin packs.
+  - **Server-Wide "Hype" Boosts:** 15-minute **2x Coins for Everyone** (announces buyer on the scoreboard) and **Force Night Rain Match**.
+  - **Daily Streak Saver:** Restores a missed 7-day login streak.
+- **Shop UI & Receipt Safety:** Add a **GAMEPASSES / ROBUX** tab in the existing Shop UI using our reusable ItemCard component (custom image slots, zero emojis, real `PromptGamePassPurchase` / `PromptProductPurchase` calls) and implement safe `ProcessReceipt` handling backed by DataStore saving so no purchase is ever lost or double-granted.
+
+### 6. Broadcast-Style Stamina Bar
+- **Mechanics:**
+  - **Drain:** Sprinting drains stamina smoothly; **Slide Tackles**, **Headers**, and **Active Skills** consume a clear chunk of stamina immediately (validated on the server so nobody can spam infinite tackles/sprints).
+  - **Regen:** Smoothly regenerate stamina after a short delay when not sprinting or performing an action (slightly faster while standing still vs. jogging).
+  - **Exhaustion State:** If stamina hits 0, briefly lock Sprint/Tackle/Skills until it recovers past a minimum threshold (e.g., 20%) so movement stays fair and tactical.
+- **Visual UI & Polish:**
+  - Place a sleek, slim **Stamina Bar** anchored cleanly near the bottom-center (above the Shot Power bar) using our dark-slate broadcast theme (`UICorner`, subtle `UIStroke`, `UIGradient`).
+  - Use **smooth TweenService bar fill** and dynamic color shifts: crisp cyan/emerald when full → amber/orange below 40% → pulsing red when exhausted.
+  - Add a brief soft flash/drain chunk indicator whenever a Tackle, Header, or Skill takes a burst of stamina, plus a subtle icon slot (`STAMINA_ICON_ID` in `Config`).
+
+### 7. Secure Admin Panel & Live Event ("Admin Abuse") System
+- **Security & Access:**
+  - Automatically grant admin access when `player.UserId == game.CreatorId`, plus allow optional extra entries via `ADMIN_USER_IDS` and `ADMIN_USERNAMES = {"EZ_BIIZY"}` (matched case-insensitively with `string.lower`) in `Config`.
+  - Validate EVERY admin command strictly on the server (never trust the client) and completely hide the Admin toggle button for non-admins.
+  - Add a clean keybind (e.g., `F4` or `RightShift`) and a small corner icon button (`ImageButton` slot, not an emoji) to open/close the panel smoothly with `TweenService`.
+- **Coin & Economy Controls:**
+  - **Give / Set Coins:** Pick any player in the server (or `ALL`) and give/subtract/set Coins immediately (updating both `leaderstats` and `DataStore`).
+  - **Server-Wide Boosts:** Trigger an instant **2x / 3x / 5x Coins Event** with a custom duration and scoreboard announcement banner.
+  - **Unlock / Grant Item:** Give a player any Shop Ball, Kit, Trail, Goal Edit, or Card Border for testing or giveaways.
+- **Fun "Admin Abuse" & Event Toggles:**
+  - **Force Weather:** Instantly switch the stadium between **Morning**, **Rain**, and **Night (Projectors On)**.
+  - **Ball Chaos:** Spawn extra balls, change **Ball Size** (Giant Ball / Tiny Ball), toggle **Low Gravity / Moon Physics**, or trigger **Super Speed / Mega Kick Power** for everyone temporarily.
+  - **Player Shenanigans:** Fling/ragdoll a target player (or everyone), freeze/unfreeze, reset match timer, force **Golden Goal Overtime**, or end the match immediately.
+  - **Trigger Phonk Goal Edit:** Force-play the 5-second Phonk Goal Edit sequence on the server as a hype event.
+  - **Global / Server Announcement:** Broadcast a bold, animated top-screen broadcast banner (e.g., `"ADMIN EVENT STARTING!"`) across the current server, with an optional `MessagingService` toggle to broadcast to **all live servers**.
+  - **Reset Server to Normal:** Include a one-click reset button at the bottom of the panel to restore fair default match settings immediately.
