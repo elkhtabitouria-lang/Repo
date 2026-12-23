@@ -1,0 +1,18 @@
+Add these 3 features cleanly on top of our current single-place 3D Ragdoll Football upgrade, keeping all asset/sound IDs in the central Config ModuleScript:
+
+### 1. 5-Second Phonk Goal Edit
+- Whenever a goal is scored, trigger a crisp **5-second cinematic goal edit**:
+  - Smoothly switch the camera to follow the scorer + ball/goal net with slight slow-mo, FOV punch, subtle beat-synced camera shake, and a clean broadcast color/contrast pop (`ColorCorrectionEffect` + subtle vignette/flash frame).
+  - Play a configurable **Phonk Goal Edit track** (`PHONK_GOAL_SOUND_ID` in `Config`, with a volume knob and mute toggle in settings). Stop/fade out the lobby or match crowd audio briefly so the drop hits clean.
+  - Overlay the **Scorer's Player Card** with a bold animated `"GOAL!"` / `"SCORED BY"` banner timed to the 5 seconds, then cleanly restore normal camera, lighting, audio, and reset positions for kickoff.
+  - Include a skip/safety guard so nobody gets stuck in the edit camera if the scorer leaves or resets mid-sequence.
+
+### 2. Play Button Opt-In (No Auto-Join)
+- Do **not** auto-assign or teleport players into the live match when they spawn.
+- Spawn everyone in the elevated glass-floor lobby with a clean, animated **PLAY** button (plus a Spectator / Leave Match toggle while in-game).
+- Only players who click **PLAY** enter the team-balancing queue / active match. If a match is already running, let them click **PLAY** to join the weaker team immediately (or wait cleanly for kickoff) without forcing them out of the lobby.
+
+### 3. Automatic Lobby Music System
+- Add an automatic **Lobby Music** controller (`LOBBY_MUSIC_ID` or a playlist table in `Config`).
+- Start/fade in smoothly when the player spawns in the lobby **and** automatically resume/fade back in whenever they return to the lobby (match ends, leaves match, or spectates).
+- Fade out smoothly when entering a match or during the 5-second Phonk Goal Edit so tracks never clash. Include a clean mute/volume icon button in the corner HUD (using an `ImageButton` slot, not an emoji).
