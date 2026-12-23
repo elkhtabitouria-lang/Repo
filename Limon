@@ -1,0 +1,49 @@
+Inspect my existing 3D Ragdoll Football game in Roblox Studio and upgrade it in ONE single place (no duplicate places or extra copies). Keep existing DataStore purchase/equip/stats backends and RemoteEvents working wherever intact, and replace all basic UI, flat shop tabs, stiff physics, and fake/broken mechanics with a cohesive, broadcast-grade multiplayer build.
+
+### Strict Rules
+- Zero basic default Roblox UI, zero untextured flat boxes, zero emoji placeholders for icons/coins/shop items.
+- Every icon, coin, ball skin, kit, trail, card border, and skill icon must use dedicated ImageLabel / ImageButton slots (ScaleType = Enum.ScaleType.Fit) backed by central asset ID constants in one Config ModuleScript so I can drop in custom images/renders easily.
+- Zero stubs or "-- TODO" placeholders. Wire every button, skill, tackle, replay, and UI element to real server/client logic.
+
+### 1. Standardized Character Rig (Blocky R15)
+- Use a standardized **Blocky R15 rig** with locked uniform proportions (`HeightScale = 1`, `WidthScale = 1`, `DepthScale = 1`, `HeadScale = 1`) for all players and AI goalkeepers during matches so headers, slide tackles, diving saves, and ragdoll falls animate cleanly with identical hitboxes.
+- Apply equipped team kits (and distinct goalkeeper kit/glove accents) to the rig while preserving each player's **face and hair/head accessories** so friends can still recognize each other on the pitch.
+- Ensure smooth transitions and clean state resets between the lobby and match kickoff.
+
+### 2. Skills, Header Button & Animation System
+- Add a dedicated **Header** action button (PC keybind + clean mobile touch button) with a broadcast **Header animation** (leap/snap/head-flick strike with ball-magnet window, height check, spin/curve, trail, and impact SFX).
+- Build a modular **Skills** system supporting active/equipped skills from the Shop (e.g., Header strike, Curve/Knuckle shot, Feint/Stepover, Power Burst) with cooldowns, stamina/energy cost, client telegraphing, server validation, and radial/bar HUD indicators.
+- **Tackle & Realistic Fall Animations:**
+  - Make **Tackles** actually work: server-validated hitboxes/raycasts + lunge impulse, brief hitstop/impact ring, ball steal/dispossess logic, and team/cooldown checks so players can't spam-stunlock teammates unfairly.
+  - Add a **realistic fall / knockback animation** when tackled (directional tumble, ragdoll/joint blend or physics-driven fall based on tackle velocity, recovery/get-up animation, and brief invulnerability/grace window so players never get stuck on the floor).
+
+### 3. Special Kick Replay & Reanimation
+- When a player executes a **Special Kick** (or scores with one), trigger a **reanimated / replay sequence**:
+  - Broadcast camera focus (smooth TweenService/Spring camera transition to the ball/scorer with subtle slow-mo time-dilation/FOV punch and broadcast frame).
+  - Cleanly handle network ownership and physics state during replay so the ball doesn't desync or teleport out of bounds when normal play resumes.
+  - Include a skip/exit guard and automatic return to live gameplay / kickoff reset.
+
+### 4. Animated AI Goalkeepers (Beyond Left/Right Sliding)
+- Upgrade both Red and Blue AI goalkeepers from basic side-to-side sliding to **state-driven animated keepers** (using the same standardized Blocky R15 rig):
+  - Read incoming ball velocity, trajectory, and predicted goal-plane intersection.
+  - Perform distinct **jump/high-reach saves**, **low/diving saves**, **fall/recovery animations**, and **parry/rebound clearances** (plus brief stagger on unstoppable power shots).
+  - Track Save stats for Coins/Player Cards and reset cleanly after goals.
+
+### 5. Broadcast UI, Shop Rebuild & Player Card
+- **Shop Rebuild (all tabs: BALLS, GOALS, BORDERS, TRAILS, SHOTS, SKILLS, KITS):**
+  - Replace flat silhouettes and mismatched cards with one reusable ItemCard component: custom image slot, rarity gradient/stroke, crisp title, single status pill (Equipped / Owned / Price + coin icon slot), hover/press TweenService polish, proper scrolling bounds, and DataStore persistence.
+- **HUD & Daily Rewards:**
+  - Dark-slate translucent broadcast panels (#0F172A), GothamBlack/FredokaOne typography, UICorner/UIStroke/UIGradient, animated Coin HUD + floating "+Coins" popups, top-center Red vs. Blue scoreboard (timer, Overtime/Golden Goal), stamina & shot-power meters, and cleaner Daily Reward spacing/contrast.
+- **Player Card:**
+  - Reusable FIFA/eFootball-style card (Bronze/Silver/Gold/Special gradients, clean headshot framing, OVR, team badge, Goals/Assists/Saves/Wins/Streak, click/hover inspect in lobby, goal scorer & MVP banners).
+
+### 6. Lobby, Stadium & Live-Update Readiness
+- Replace primitive lobby shapes/pads with cleaner architectural trim, glass-floor Red/Blue accents, floating SurfaceGui leaderboards, an interactive Shop kiosk, and a Practice Ball zone for friends.
+- Upgrade pitch stripes, glowing markings, net physics, goal particle bursts, floodlights, Lighting bloom/color correction, and crowd/horn audio slots.
+- Centralize tunable gameplay values, skill cooldowns, tackle forces, replay timing, and asset IDs in Config so I can tune live/config-driven behavior in one place.
+
+### Execution Order
+Audit the current hierarchy and broken/stubbed remotes first, then apply in 3 passes (pausing briefly between passes):
+1. **Pass 1:** Config, standardized Blocky R15 character rig handler, DataStore/Shop/Skills backend, Team/Match loop, Server-validated Tackle + Dispossess + Ragdoll/Fall state machine.
+2. **Pass 2:** Ball physics, Header & Skills execution, Special Kick replay/reanimation controller, Animated AI Goalkeepers, PC + Mobile controls, Lobby/Stadium cleanup.
+3. **Pass 3:** Reusable Shop ItemCard rebuild (all 7 tabs), HUD/Scoreboard/Daily Rewards polish, Player Card + Goal/MVP banners, TweenService juice.
