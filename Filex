@@ -1,0 +1,35 @@
+Rebuild and upgrade my existing 3D Ragdoll Football game in Roblox Studio directly (since you're already connected to my project). Replace all basic/default UI, placeholder visuals, and stiff mechanics with a polished, broadcast-grade multiplayer experience that's genuinely fun to play with friends.
+
+### Strict Rules
+- No basic default Roblox UI, no untextured flat frames, no emoji placeholders for icons/coins/shop items.
+- Dedicated `ImageLabel` / `ImageButton` slots (`ScaleType = Enum.ScaleType.Fit`) for coins, shop, ball skins, trails, card borders, and UI icons, backed by central asset ID constants in a single `Config` ModuleScript so I can swap in my custom images easily.
+- Keep everything in **one single place** (no duplicate places or extra copies).
+- Zero stubs, zero `-- TODO` placeholders, and keep tunable values/colors/rewards/IDs in `Config`.
+
+### 1. Professional Broadcast UI & Animations
+- Sporty dark-slate translucent panels (`#0F172A`), crisp typography (`GothamBlack` / `FredokaOne`), `UICorner`, subtle `UIStroke`, `UIGradient`, and `TweenService` hover/press/open/close/popup animations.
+- Custom Coin HUD with coin image slot + floating `+Coins` popups on goals, assists, saves, and wins.
+- Top-center Scoreboard HUD (Red vs. Blue, match timer, Overtime/Golden Goal indicator).
+- Shop UI with tabs (**Ball Skins, Goal Celebrations, Player Card Borders, Trails**), image-card grid, live buy/equip state, and `DataStoreService` persistence.
+
+### 2. FIFA / eFootball-Style Player Card
+- Reusable Player Card component for Lobby, Shop preview, Goal Scorer banner, and Post-Match MVP screen.
+- Tiered metallic `UIGradient` styles (Bronze, Silver, Gold, Special) with subtle glow borders.
+- Live avatar headshot (`Players:GetUserThumbnailAsync`), Display Name, Red/Blue team badge, Overall Rating, and stats (Goals, Assists, Saves, Wins, Win Streak), plus click/hover inspect for friends.
+
+### 3. Multiplayer Football & Ragdoll Feel
+- PC + Mobile controls: Sprint (with stamina bar), Kick (tap = pass, hold = charged power shot with meter), Slide Tackle/Dive, Jump, and clean themed mobile touch buttons.
+- Server-authoritative ball with proper network ownership for low-latency kicks, subtle curve/spin, power-shot trail, impact feedback, and light camera shake on goals.
+- Reactive Red/Blue AI goalkeepers that track shots, dive, clear rebounds, and reset cleanly.
+- Balanced ragdoll knockback with fast auto-recovery so players never get stuck.
+- Automatic Red/Blue team balancing, live match loop, goal banners showing the scorer's Player Card, and clean round resets.
+
+### 4. Elevated Glass-Floor Lobby & Stadium
+- Upgrade the elevated glass-floor lobby above the pitch with Red/Blue glowing trim, `SurfaceGui` leaderboards (Top Scorers, Most Wins), interactive Shop trigger, and a Practice Ball zone for friends waiting between matches.
+- Striped mowed-grass pitch, glowing lines, animated goal nets, goal particle bursts, floodlights, `Lighting` bloom/color correction, and crowd/goal-horn audio hooks.
+
+### Execution Order
+Inspect the current Studio hierarchy first, then apply the overhaul in 3 clean passes (pausing briefly between passes if needed):
+1. **Pass 1:** Folder structure, `Config` ModuleScript, `DataStore` + Economy/Shop server, Team Balancing, Match Loop & Leaderstats.
+2. **Pass 2:** Ball physics, Kick/Tackle/Ragdoll, AI Goalkeepers, PC + Mobile controls, Glass-Floor Lobby & Stadium build/upgrade.
+3. **Pass 3:** Full UI suite (HUD, Coin/Shop UI, Player Card component, Scoreboard, Goal & MVP banners, `TweenService` polish).
