@@ -1,0 +1,48 @@
+Add the following features cleanly on top of our existing single-place 3D Ragdoll Football game. Keep all tunable values, lighting presets, audio IDs, and asset IDs centralized in the `Config` ModuleScript with zero stubs or "-- TODO" placeholders.
+
+### 1. Pass Demand (Call for Pass) + High Pass / Lob Pass
+- **Call for Pass:** Add a dedicated action (PC keybind e.g. `F` or `C`, plus a clean themed mobile touch button):
+  - Play a crisp **raise-hand / wave animation** on the standardized Blocky R15 rig.
+  - Play a **positional whistle SFX** (`PASS_WHISTLE_SOUND_ID` in `Config`) audible to nearby teammates.
+  - Show a brief floating overhead indicator (`ImageLabel` / subtle marker pulsing above the caller's head) visible to teammates.
+  - In **4v4 vs. AI** mode, immediately bias AI teammates carrying the ball to pass toward the caller if a lane is open.
+  - Add a short cooldown so players can't spam the whistle.
+- **High Pass / Lob Pass:** Add a dedicated **High Pass** action (PC keybind e.g. `Q` or `Right-Click`, plus a clean themed mobile touch button) that chips/lofts the ball cleanly over defenders with configurable arc height, forward velocity, subtle backspin, and a soft loft trail. Works smoothly with **Header** attempts when lobbed into the box.
+
+### 2. Redesigned Stadium (Replace Current Design)
+- Rebuild/redesign the stadium geometry so it no longer looks like the old basic layout:
+  - Modern architectural stadium bowl with tiered seating, sleek roof canopy/trusses, clean perimeter LED ad-boards, sharper dugouts, corner flags, and redesigned glass-floor waiting lobby overlooking the pitch.
+  - Mowed-grass striped pitch with crisp glowing field lines, clean goal frames, and **no primitive neon placeholder shapes** anywhere.
+
+### 3. Random Dynamic Weather & Lighting (Morning / Rain / Night with Projectors)
+- At the start of each match (or lobby cycle), randomly select a weather preset from `Config`:
+  - **Morning:** Bright warm sunrise/daylight, crisp shadows, clear sky, subtle golden atmosphere.
+  - **Rain:** Overcast sky, animated rain particle emitter following the camera/pitch, slightly darker glossy/wet pitch feel, subtle rain ambience SFX (`RAIN_AMBIENCE_ID` in `Config`), and slightly slipperier ball/slide tackle physics.
+  - **Night:** Deep night sky with **tall stadium floodlight projectors** turning on automatically (`SpotLight` / `PointLight` beams, glowing projector lenses, subtle volumetric light cones/bloom) casting dramatic crisp lighting across the pitch.
+- Smoothly tween `Lighting` properties between states so weather transitions look clean.
+
+### 4. Game Modes: Player vs. Player & 4v4 vs. AI (Goalkeeper Included)
+- Add a clean **Game Mode Selector** inside the lobby Play menu (do NOT auto-join):
+  - **PvP Mode:** Standard Red vs. Blue multiplayer matchmaking.
+  - **4v4 vs. AI Mode:** Full **4v4** match (1 Goalkeeper + 3 Outfield players per team). Fill empty teammate slots and the entire opposing team with smart **AI Footballers** using the exact same standardized Blocky R15 rig and team kits.
+- AI Outfielders must be able to chase the ball, dribble toward goal, shoot, tackle, pass (including responding to player **Pass Demand** whistles and lobbing when blocked), and reset cleanly on kickoff.
+
+### 5. Net Ripple Physics
+- Upgrade both goal nets so they visibly **ripple, bulge, and snap back** when the ball slams into the net.
+- Scale the bulge/ripple force based on the ball's impact velocity (hard power shots and headers create dramatic net waves; soft tap-ins create a gentle ripple).
+
+### 6. Upgraded 5-Second Phonk Goal Edit + Effects
+- When a goal is scored, trigger a high-energy **5-second cinematic Phonk Goal Edit**:
+  - **Camera:** Fast dynamic push-in + subtle orbit/dutch-angle tilt (`CFrame` roll) following the scorer and ball, with brief slow-mo ramping back to normal speed on the drop.
+  - **Visual FX:** Beat-synced subtle screen shake, impact **white/color flash frame** on the drop, crisp `ColorCorrectionEffect` (boosted contrast/saturation), subtle **blur punch** (`BlurEffect` fading in/out), **vignette/letterbox bars** sliding in smoothly, and an FOV punch.
+  - **Audio:** Play the configured Phonk track (`PHONK_GOAL_SOUND_ID` in `Config`), ducking/fading match audio so the drop hits clean.
+  - **Overlay:** Animated `"GOAL!"` banner with the **Scorer's Player Card** sliding in cleanly, then smoothly clearing and restoring normal camera, lighting, FOV, and kickoff positions.
+
+### 7. Skip Replay / Vote to Skip Replay Button
+- During the 5-second Phonk Goal Edit / Special Kick replay sequence, show a clean broadcast-styled **SKIP** button in the bottom-right corner (`UICorner` + `UIStroke` + `TweenService`).
+  - **In Solo / vs. AI (1 human player):** Clicking **SKIP** immediately exits the replay and resets to kickoff.
+  - **In Multiplayer (2+ human players):** Clicking it submits a **Vote to Skip** showing live count (e.g., `SKIP (2/4)`). Once a majority (>50%) votes to skip, end the replay smoothly for everyone and restore normal camera/audio/kickoff state.
+
+### 8. Coins, Saves & Stats Persistence + Auto Lobby Music
+- **DataStore Saving:** Reliably save and load all player **Coins**, **Saves**, **Goals**, **Assists**, **Wins**, **Win Streak**, and **Owned/Equipped Shop items** using `DataStoreService` with `pcall` error handling, autosave intervals, and `PlayerRemoving` / `BindToClose` safety so nothing is ever lost. Update leaderstats and Player Cards immediately whenever coins or stats change.
+- **Auto Lobby Music:** Automatically start/fade in the **Lobby Music** (`LOBBY_MUSIC_ID` in `Config`) when a player spawns in the lobby **and** automatically restart/fade it back in every time they return to the lobby after a match ends (or when clicking Leave/Spectate). Smoothly fade it out when entering a match or during the 5-second Phonk Goal Edit so tracks never clash. Keep the corner mute/volume toggle working cleanly.
