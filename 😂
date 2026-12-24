@@ -1,0 +1,35 @@
+You are a senior Roblox Studio character artist, audio systems engineer, and Luau scripter. Upgrade our existing first-person Night Train Virus Detective game—keeping ALL existing gameplay, scripts, RemoteEvents, attributes, seat anchors, `EntranceSpawn`, `ExitDoor`, `CeilingHatch`, `RoofArena`, `Scanner`, `PurgeTool`, dialogue/typewriter UI, ticket card, Integrity/Keycard HUD, and the 2-light wagon flicker system intact—with a much larger passenger cast and a layered, physically realistic rail-audio engine.
+
+==================================================
+1. EXPANDED PASSENGER CAST & CHARACTER DIVERSITY
+==================================================
+- Expand `PassengerGenerator` (and its data module) from a small handful of presets to a rich, varied cast of **16–24+ distinct passenger archetypes/personas** so runs feel fresh across wagons and replays:
+  - Archetypes: Night Conductor, Exhausted Commuter, Businessman, Academic/Professor, Mechanic, Traveler with Backpack, Elderly Passenger, Courier, Musician, Doctor, Artist, Soldier/Guard, Journalist, Night-Shift Nurse, Quiet Student, Tourist.
+  - Visual & silhouette variety (while preserving clean `ProximityPrompt`, `Scanner`, ticket inspection, and `PurgeTool` hitboxes):
+    - Varied coats, trench coats, blazers, sweaters, scarves, hats/beanies/caps, glasses, gloves, boots, and muted color palettes (charcoal, slate, navy, olive, rust, cream, muted burgundy).
+    - Subtle per-NPC proportions/accessories and grounded seated poses on the wall benches (no floating/clipping).
+    - Micro-animations: breathing, occasional head glances/blinks, subtle fidgeting, and distinct tension/glitch cues when `Suspicion` climbs or a Virus is revealed.
+  - Randomized names, seat numbers, ticket details, dialogue answers, and bio-scanner profiles tied cleanly to each spawned character so every wagon has memorable suspects.
+
+==================================================
+2. LAYERED, REALISTIC TRAIN AUDIO ENGINE (NO FLAT LOOPS)
+==================================================
+- Replace single-loop audio with a **multi-layered, speed-synced rail & acoustic mixer** driven by the player's zone (`Wagon`, `Connector`, `Roof`, `Blackout`) and train speed (`Speed` attribute/value):
+  - **Layered Rail Joints (`tk-tk-tk-tk`):**
+    - Combine a primary bogie/wheel-joint rhythmic pulse with a secondary staggered rear-truck echo (`delay` / slight pitch variation) and subtle rail-joint `PlaybackSpeed` scaling with train speed.
+    - **Inside Wagons:** Quiet, low-passed/muffled (`EqualizerSoundEffect` cutting highs + cabin `ReverbSoundEffect` + low `Volume`) so NPC dialogue, typewriter ticks, and scanner beeps stay crystal clear.
+    - **Connector Bridges:** Loud, sharp, unmuffled rail clatter + rushing wind + metallic creaks/groans.
+    - **Roof Arena:** Heavy wind gusts, buffeting air roar, loud rail joints, and subtle camera micro-shake synced to wind peaks.
+  - **Mechanical & Environmental Bed:**
+    - Diesel/electric traction hum, brake-air hiss on stops/transitions, AC/ventilation drone, and door latch/slide clanks.
+    - **Blackout Acoustics:** Staggered electrical buzz/hum drops when the 2 wagon lights flicker or cut out, plus a brief relay click on relight.
+  - **Smooth Zone Crossfading:**
+    - Use `TweenService` (and clean cleanup on respawn/teleport) so moving between a wagon, connector, and roof crossfades smoothly with zero pops or stacked duplicate sounds.
+  - **Optional Tension / Drone Layer:**
+    - Keep normal interrogation almost silent of music; allow a subtle, low dark-ambient swell only during blackouts, rooftop chases, or locomotive arrival, auto-ducking during dialogue.
+
+==================================================
+3. INTEGRATION, PERFORMANCE & STUDIO CHECKLIST
+==================================================
+- Keep all scripts modular (`PassengerPool`, `PassengerGenerator`, `AudioMixer`, `LightingController`), mobile- and PC-safe, and `StreamingEnabled`-friendly (reuse rigs/accessories where possible to avoid frame spikes).
+- Output a concise list of exact Explorer paths, any `Sound` / `EqualizerSoundEffect` / `ReverbSoundEffect` properties to tune, and any `AssetId` placeholders you need to paste in Studio.
