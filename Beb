@@ -1,0 +1,17 @@
+Don't add Milestone 3 yet. Before we do the rooftop chase, I want to upgrade TWO things from Milestone 2:
+
+1. REMOVE the "ELIMINATE" button from the dialogue UI completely.
+   - Replace it with a physical Tool in `StarterPack` called `PurgeTool` (or `StunTaser` — sleek, blockout handle + glowing tip for now).
+   - To eliminate an NPC, the player has to equip `PurgeTool`, aim/click close to the NPC (works on both PC click and mobile tap).
+   - If the NPC is the Virus → play a quick glitch/dissolve effect and drop the valid Keycard.
+   - If the NPC is an innocent human → alarm flash/sound and lose 1 Integrity.
+   - Also rename `Bio-Scanner` to `Scanner` so the hotbar label fits on one clean line.
+
+2. Redesign the UI so it looks clean and cinematic instead of a tall vertical box on the right:
+   - Dialogue Panel: Move it to a compact, sleek bar at the bottom-center of the screen (NPC name + short dialogue text, with the 3 question buttons laid out side-by-side horizontally as small rounded chips + a compact "Inspect Ticket" button and "X" close button).
+   - Typewriter Dialogue: Show the NPC's reply inside the dialogue UI as a clean letter-by-letter typewriter reveal (around 25–35 chars/sec, with a subtle cursor/tick sound if audio is present). If I click another question while text is still typing, cancel/finish the previous reveal immediately and start the new reply cleanly. Keep the latest question + typed reply visible in a compact space so it never blocks the wagon.
+   - Ticket UI: When clicking "Inspect Ticket", show a separate floating card styled like an actual rectangular train ticket (off-white/cream background, crisp dark text, Passenger Name, Seat #, Boarding Station, Stamp/Code) so it feels like a detective clue.
+   - Scanner Readout: Show a compact, sleek bottom-left or top-center badge when scanning (`36.7°C | 78 BPM` with a subtle colored status dot that glitches if abnormal).
+   - Top HUD: Replace the plain text `Integrity: 1 | Keycard: no` with clean minimal icons/badges (heart/shield icons for Integrity, and a Keycard badge that turns green when collected).
+
+Keep the code clean and modular, and stop after this so I can test the new tool and UI in Studio before we add the rooftop chase.
