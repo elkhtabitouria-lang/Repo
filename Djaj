@@ -1,0 +1,68 @@
+You are a senior Roblox Studio art director, 3D environment artist, lighting designer, and UI/UX polish engineer. Take our existing first-person Night Train Virus Detective game—keeping ALL existing gameplay, scripts, RemoteEvents, attributes, seat anchors, `EntranceSpawn`, `ExitDoor`, `CeilingHatch`, `RoofArena`, `Scanner`, `PurgeTool`, dialogue/typewriter UI, ticket card, and Integrity/Keycard HUD intact—and execute a massive, front-page-quality (59k+ CCU horror/mystery) graphics, lighting, audio, and UI overhaul.
+
+==================================================
+1. ARCHITECTURAL & INTERIOR DESIGN (NO BLOCKOUT WALLS)
+==================================================
+- Replace flat untextured blue/gray blockout walls with layered, high-detail night-train interior geometry:
+  - Lower wainscoting: dark brushed steel or worn charcoal-slate panels with riveted seams, bevel trims, and subtle edge wear.
+  - Upper walls: matte dark olive/espresso enamel with recessed window bays, thick rubber gaskets, brass/steel latches, and subtle grime/scuff decals.
+  - Ceiling: curved/chamfered train ceiling with structural ribs, ventilation grates, conduit pipes, and overhead luggage racks with straps.
+  - Floor: scuffed dark herringbone/plank wood or dark anti-slip rubberized transit matting with metallic threshold strips at both ends.
+  - Doors & Ends: heavy sliding/hinged vestibule doors with porthole glass, hazard striping, and torn/ribbed dark rubber accordion gangways connecting wagons.
+- Wall-Mounted Bench Seats (Subway/Sleeper Style):
+  - Keep seats mounted flat against the left and right walls facing inward so the center aisle stays wide and readable.
+  - Build contoured cushions, stitched/ribbed seat backs, metal under-seat frames, armrests/dividers, and subtle fabric wear.
+- Environmental Storytelling Props (keep `CanCollide` off on small clutter so movement/chases never snag):
+  - Mounted route/manifest plaques, emergency brake handles, fire extinguishers, luggage bags, newspapers, coffee cups, flickering wall numbers, and subtle condensation/frost on window edges.
+
+==================================================
+2. EXTERIOR, GANGWAY CONNECTOR & ROOFTOP VISUALS
+==================================================
+- Outside the Windows (Stationary Train Illusion):
+  - Deep midnight atmosphere (`Atmosphere` with density, offset, and color tuned so distant fog swallows the horizon; `ColorCorrection` with subtle contrast/cool shadows; `Bloom` kept restrained so emissives don't wash out).
+  - High-speed scrolling ballast, wooden ties, steel rails, catenary/signal poles, and layered dark pine/silhouette trees outside both sides.
+- Gangway Connector Bridges:
+  - Exposed industrial metal grating deck, side safety chains/handrails, frayed rubber bellows, and a moody overhead hazard lamp casting warm/amber rim light against pitch-black rushing night air.
+- Roof Arena:
+  - Corrugated dark metal roof with ribs, vents, AC/heater units, cable runs, open/semi-guarded edges, and strong moonlight + silhouette parallax.
+
+==================================================
+3. EXACT 2-LIGHT WAGON LIGHTING & BLACKOUT SYSTEM
+==================================================
+- Every wagon must have **exactly 2 ceiling light fixtures** (front-third and rear-third), each with physical housing, emissive diffuser lens, and a shadow-casting `PointLight` or `SpotLight` (~2700K–3200K warm tungsten, carefully balanced `Brightness` and `Range` so they overlap without clipping/blowing out).
+- Build a modular `LightingController` (client-driven visuals synced with server/run state) supporting:
+  - Subtle natural filament hum/micro-flicker.
+  - Staggered power dips (rapid irregular flickers before a drop).
+  - Full wagon blackouts (both lights off for a few seconds) and **uneven relights** (e.g., Lamp A pops back with a spark/buzz 0.6–1.5s before Lamp B stabilizes).
+  - Optional red/amber emergency rim glow during Virus suspicion spikes or alarms.
+- Keep `Scanner` and `PurgeTool` emissive accents crisp enough to read in total darkness without turning the whole room bright.
+
+==================================================
+4. PASSENGER / NPC VISUAL UPGRADE
+==================================================
+- Replace bare block stand-ins with cohesive, atmospheric characters:
+  - Trench coats, overcoats, scarves, hats, glasses, muted winter/night palettes so silhouettes read clearly in dim light.
+  - Subtle breathing, head-turn, and posture shifts while seated; distinct glitch/distortion/particle/shader-like VFX on Virus reveal or elimination (without breaking `ProximityPrompt`, `Highlight`/scan hooks, or `PurgeTool` hit detection).
+  - Clean overhead/diegetic name & seat tags that stay legible without cluttering the view.
+
+==================================================
+5. INTERIOR VS. CONNECTOR / ROOF AUDIO SYSTEM
+==================================================
+- Implement a smooth zone-based audio crossfader (`Wagon` vs. `Connector` vs. `Roof` vs. `Blackout`):
+  - **Inside Wagon:** Low, muffled rail clack + distant engine rumble (using `EqualizerSoundEffect` / low-pass feel and low volume) so dialogue, typewriter ticks, and scanner beeps stay crisp.
+  - **Connector Bridge:** Crossfade to loud rushing wind, sharp rail joints, and metallic creaks.
+  - **Roof Chase:** High-intensity wind roar, buffeting gusts, and stronger camera micro-shake.
+  - **SFX Polish:** Subtle scanner lock-on ping, purge arc/dissolve sound, keycard chime, door latch clank, and alarm stinger.
+
+==================================================
+6. UI / HUD & DIEGETIC POLISH (FIRST-PERSON READY)
+==================================================
+- Keep the sleek bottom-center dialogue bar with letter-by-letter typewriter reveal, horizontal question chips, cream/vintage rectangular ticket card, compact scanner readout, and top icon-based Integrity/Keycard HUD.
+- Upgrade styling with dark frosted glass (`#0E1116` / translucent slate), crisp 1px borders, subtle `UIStroke` / `UICorner` / `UIGradient` hierarchy, clean spacing, and smooth tweened open/close transitions.
+- Add a tiny center reticle that adapts subtly (idle dot, interact ring, scan pulse, purge lock) without blocking first-person sightlines.
+
+==================================================
+7. PERFORMANCE & DELIVERABLES
+==================================================
+- Optimize for high CCU / mobile + PC: reuse materials/textures, avoid heavy per-frame part allocations, keep `StreamingEnabled`-friendly organization, and document any manual Studio steps (AssetIds, `Lighting` properties, folder names).
+- Execute in clean, testable sub-steps (1. Wagon & Bench Geometry, 2. 2-Light Flicker + Audio Zones, 3. NPC Visuals & VFX, 4. UI/HUD Skinning) and verify no existing gameplay hooks broke.
