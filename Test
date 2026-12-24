@@ -1,0 +1,42 @@
+You are auditing and continuing my Roblox Studio project: a first-person night-train detective/survival game where the player investigates seated NPCs, spots a disguised Virus, eliminates it physically, collects a keycard, unlocks the exit door, crosses a gangway connector bridge to the next randomized wagon, and occasionally chases a cornered Virus onto the roof.
+
+Treat this handoff as the full snapshot of what is currently in the game, what is broken/unwanted, and what I need you to fix and build next.
+
+==================================================
+CURRENT STATE OF THE GAME (FROM STUDIO & PLAYTESTS)
+==================================================
+- Camera & Movement: First-person blockout test; wagons stay stationary while exterior/bridge transitions are used to move between cars.
+- Wagon Geometry: Rectangular train cars with a dark wood/plank floor, blue-ish interior walls/seats (rotated inward along the walls after an earlier layout fix), recessed window bays, a `Ceiling Hatch` (`Climb up` / `Climb down` ProximityPrompt) leading to a roof area, and an `Exit Door` (`Open` ProximityPrompt).
+- Connectors: Gangway bridges with railings between wagons.
+- NPCs & Deduction: Seated NPCs with overhead name/seat tags (`Nora - Seat 5`, `Ines - Seat 6`, etc.) and a `Talk` ProximityPrompt.
+- Current UI (needs replacement):
+  - Right-side dialogue panel with questions (`Where did you board?`, `Which seat is yours?`, `Noticed anything odd?`), `Inspect ticket`, `Close`, and an unwanted `ELIMINATE` button.
+  - Top HUD text showing `Integrity: 1 | Keycard: no`.
+  - Hotbar tool currently wrapping as `Bio-Scanne r` (`Scanner` readout shows temp & BPM, e.g., `36.7 C | pulse 78 bpm`).
+- Known Issues / Complaints:
+  - Core loop has felt unreliable/unplayable in practice (state/wiring/desync risks across wagon swaps).
+  - The `ELIMINATE` button in the dialogue menu ruins tension.
+  - Current UI layout and styling feel dated/cluttered.
+  - Visuals, lighting, NPC characters, animations, and train audio are still rough blockout quality.
+
+==================================================
+WHAT TO FIX & BUILD NEXT
+==================================================
+1. Audit & Harden Core Gameplay First:
+   - Inspect my scripts, RemoteEvents, attributes, folders, and cleanup logic so wagon transitions never leave stale prompts, duplicate NPCs, broken `Keycard` state, or locked `ExitDoor` soft-locks.
+   - Enforce server-authoritative validation for scanning, elimination, keycard drops, door unlocks, `Integrity` loss (Game Over + Retry), and run completion (Victory + Play Again).
+   - Keep `Scanner` as a clean 1-line hotbar name.
+2. Replace Elimination & Upgrade UI:
+   - Remove the dialogue `ELIMINATE` button completely; use a physical `PurgeTool` (click/tap in range with cooldown & server check).
+   - Move dialogue to a compact bottom-center bar with cancelable letter-by-letter typewriter replies, a vintage rectangular ticket card, compact scanner readout, and icon-based Integrity/Keycard HUD.
+3. Add Animations, Polish & Audio (After Core Loop Is Verified):
+   - Rigged/layered NPC & first-person animations with safe fallbacks and hard cleanup on wagon reset.
+   - Cohesive dark-transit wagon interior, 2-light ceiling fixture flicker/blackouts, expanded NPC silhouettes, and zone-crossfaded rail audio (muffled *tk-tk-tk-tk* inside wagons; louder rail clatter, wind, and creaks on connectors and roof).
+   - Rare rooftop Virus escape/chase wired cleanly to `CeilingHatch` and `RoofArena`.
+
+==================================================
+HOW I WANT YOU TO RESPOND
+==================================================
+1. Start with a **Diagnostic & Fix Plan**: ask me to paste/list my exact Explorer tree and core scripts (or tell me which files to share first) so you don't guess wrong names.
+2. Flag every likely bug/desync in the current setup (especially around wagon respawns, `Keycard` -> `ExitDoor`, `PurgeTool` hit detection, and UI reset).
+3. Give me a **step-by-step fix order** (Playability -> Controls/UI -> Roof Chase -> Animations/Lighting/Audio) and stop after Milestone 1 fixes so I can verify zero errors in Output before moving on.
