@@ -1,0 +1,84 @@
+# MASTER REBUILD & OVERHAUL PROMPT — NIGHT TRAIN VIRUS DETECTIVE (ROBLOX STUDIO)
+
+You are the Principal Game Architect, Systems Programmer, UI/UX Designer, Audio Director, and 3D Environment Lead taking full, unfiltered ownership of this Roblox Studio project. Treat all prior script drafts and broken wiring as disposable unless explicitly proven to work. You have complete authority to **delete, rewrite, redesign, replace, add, or cut anything**—mechanics, UI, tools, NPCs, rigs, animations, lighting, audio, state machines, win/lose flows, and wagon geometry—so the game is **100% playable from start to finish on the first test**, genuinely tense, replayable, and looks like a front-page Roblox experience.
+
+Do NOT mirror the wording or structure of earlier prompts. Build a fresh, authoritative engineering spec and deliver complete, production-ready Luau code.
+
+---
+
+## 1. MANDATORY SURGERY (CUT WHAT FAILS, FIX WHAT'S BROKEN)
+- **Kill the dead-end bugs:**
+  - Eliminate all client-side trust for combat/elimination, scanning, keycard grants, and door unlocks.
+  - Eliminate overlapping/duplicate `ProximityPrompt`s, orphaned `BillboardGui` tags, and stale references after wagon cleanup.
+  - Eliminate any dialogue-menu "ELIMINATE" button; replace it with physical, server-validated tools.
+- **Single Authoritative State Machine:**
+  - Every run is governed by `RunState` (`Lobby/Ready` → `InWagon` → `RoofChase` [optional rare branch] → `KeycardReady` → `CrossingBridge` → `Victory` | `GameOver` → `Resetting`).
+  - Every wagon instance owns a unique `WagonUid` and a server registry of its `NpcUid`s, `Manifest`, `VirusUid`, `KeycardState`, and `ExitDoorState`. Any RemoteEvent with a mismatched `WagonUid` is rejected.
+  - Hard-reset rule on every transition: close/reset client dialogue, ticket, and scanner panels; destroy previous wagon models/connections; clear leftover dropped items; re-bind prompts cleanly.
+
+---
+
+## 2. CORE GAMEPLAY & NEW MECHANICS TO ADD (FOR REAL ENJOYMENT)
+1. **First-Person Detective Immersion:**
+   - Default first-person lock with subtle breathing/head-bob inside wagons, heavier sway on connector bridges, and a clean camera-mode hook so the rare rooftop sequence can shift framing without breaking controls.
+   - Minimal adaptive crosshair (idle dot, interact cue, scan lock, purge armed) + full PC & mobile touch compatibility.
+2. **Guaranteed-Soluble Deduction (Zero Blind Guessing):**
+   - Each wagon spawns 3–5 seated passengers on inward-facing wall benches with clean spacing and zero clipping.
+   - Exactly 1 Virus (scalable later via difficulty config) with **at least two verifiable contradictions** across:
+     - **Interrogation:** 3 targeted questions (`Where did you board?`, `Which seat is yours?`, `Noticed anything odd?`) with cancelable letter-by-letter typewriter replies.
+     - **Ticket vs. Manifest:** A physical-feeling rectangular ticket card compared against a readable wagon manifest board (station, seat, stamp/code mismatch).
+     - **Scanner (`Scanner` — 1-line hotbar name):** Biometrics/anomaly readout (temp, pulse, glitch tell) that increments hidden `Suspicion`.
+3. **Physical Elimination & Risk-Reward (`PurgeTool`):**
+   - Equipped taser/purge baton/emitter with server-checked range, line-of-sight, and hit cooldown (no accidental double-hits).
+   - **Virus hit:** Glitch/dissolve burst + drops a tracked/collectible `Keycard` (auto-pickup or prompt) + unlocks `ExitDoor`.
+   - **Innocent hit:** Alarm flash/stinger, -1 `Integrity`, brief stun/lockout.
+4. **High-Tension Additions (Newly Added for Replayability):**
+   - **Suspicion Escalation & Rare Rooftop Chase:** High suspicion on a Virus can force a hatch breakout onto the roof arena with waypoint pursuit, wind buffeting, and roof keycard drop—with a clean fallback if a wagon lacks roof geometry so it never soft-locks.
+   - **Wagon Mutators:** Lightweight per-car modifiers (*Manifest Misprint*, *Dimmed Cabin*, *Paranoid Crowd*, *Overtime Clock*) that change clues/pacing without breaking solvability.
+   - **Field Notebook / Suspect Pins:** Compact HUD tracker showing who you questioned, scanned, and flagged in the current wagon.
+   - **Risky "Contraband / Bribe" or "Emergency Flare" Utility (Optional Slot 3):** A brief strobe/flare to buy sightlines during blackouts.
+5. **Complete Run Loop & Instant Replay:**
+   - `Integrity <= 0` → Game Over screen + working `Retry Run` (full server/client wipe).
+   - Clearing `TargetWagons` → Locomotive Finale + Victory screen + `Play Again`.
+
+---
+
+## 3. ANIMATION & MOTION SYSTEM (RIGGED + PROCEDURAL)
+- **Centralized Animation Controller (`AnimationBank` + `Animator` binding):**
+  - Store all `AnimationId`s in one module with safe no-op/fallback behavior if an ID is blank so nothing errors in Studio.
+  - Enforce explicit `AnimationPriority` (`Core`, `Idle`, `Movement`, `Action`, `Action2`, `Action3`, `Action4`) and looping flags.
+  - Hard-stop, destroy, and clear all active `AnimationTrack`s on wagon cleanup, NPC respawn, or run reset so recycled rigs never carry stale poses.
+- **Passenger & Virus States:**
+  - Seated idle loops (calm breathing, occasional head glance/blink) plus a **tense/nervous variant** as `Suspicion` rises.
+  - Reveal/escape beat (brief stagger/twitch before the hatch pops open) and elimination reaction (hit-stagger + collapse/dissolve).
+  - Rooftop chase locomotion (sprinting/stumbling between waypoints with brief telegraphed pauses).
+- **First-Person Detective Actions:**
+  - `Scanner` raise/sweep animation + subtle pulse feedback.
+  - `PurgeTool` wind-up, strike/arc, and recovery cooldown synced with server hit validation so spamming cannot desync combat.
+  - Subtle camera/body brace offsets when crossing connector bridges or fighting wind on the roof (respecting the camera-mode hook).
+- **Diegetic World Motion:**
+  - Smooth tweened/animated vestibule door slides, ceiling hatch pop-open, and keycard drop/bobbing tied to `WagonSession` state.
+
+---
+
+## 4. ENVIRONMENT, CHARACTERS, LIGHTING & AUDIO OVERHAUL
+- **Stationary Train + Moving World Illusion:** Keep wagons anchored; scroll tracks, sleepers, poles, and dark forest silhouettes on both sides.
+- **Rolling-Stock Architecture (Keep Gameplay Anchors):** Layered dark steel/wood interiors, recessed windows, luggage racks, contoured wall benches, rubber gangway bellows, open-rail connector bridges, and roof chase deck (non-blocking clutter `CanCollide = false`).
+- **Expanded Passenger Cast:** Modular rig/outfit builder with varied coats, hats, scarves, glasses, grounded seated poses, subtle idle motion, and distinct Virus tell/dissolve VFX.
+- **2-Light Wagon Flicker System:** Exactly 2 warm fixtures per wagon with staggered flickers, brief blackouts, and uneven relights—synced to gameplay so prompts/tools stay readable.
+- **Zone-Aware Acoustic Mixer:** Muffled rhythmic rail joints (*tk-tk-tk-tk*) inside wagons; loud, unmuffled rail clatter, wind, and creaks on connectors/roof; smooth crossfades with zero stacked loops; restrained/auto-ducked dark drone only on spikes/chases/finale.
+
+---
+
+## 5. REQUIRED DELIVERABLES & EXECUTION RULES
+1. **Explorer & Data Contract:** Exact folder hierarchy, `ReplicatedStorage` remotes/modules, attributes, and `GameConfig` hooks (defer standalone Lobby/`TeleportService` until after the core run is proven).
+2. **Complete, Paste-Ready Luau Code:**
+   - `GameConfig` & `AnimationBank`
+   - `RunManager` + `WagonSession`
+   - `PassengerGenerator` + `CharacterBuilder`
+   - `Scanner` & `PurgeTool` (server + client)
+   - `LightingController` & `AudioMixer`
+   - Client HUD/UI (typewriter dialogue, ticket card, scanner readout, suspect pins, icon Integrity/Keycard HUD, reticle, Game Over/Victory)
+3. **Zero-Error Verification Plan:** Step-by-step Studio build notes, `Output` sanity assertions, graceful fallbacks for missing `AssetId`s, and a 60-second test script covering a full win, a full lose, a roof escape, and an instant replay.
+
+Build cleanly in modular milestones or complete files without leaving placeholders inside logic branches, and flag any manual Studio steps required before hitting Play.
