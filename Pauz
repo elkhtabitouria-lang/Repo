@@ -1,0 +1,20 @@
+You are connected directly to my Roblox Studio place "infinity train". Take full creative and engineering authority to edit EVERYTHING in the project—gameplay pacing, UI/UX design, rigged characters, animations, 2-light wagon flicker, zone-based rail audio, and edge-case bugs—so the game actually feels fun, tense, and front-page quality, not like a blockout tech demo.
+
+First, fix the real stability & edge-case bugs you flagged:
+1. Trace and remove/replace the broken `rbxassetid://81504106` reference so there are zero asset load errors in Output.
+2. Harden edge cases: dying mid-crossing, the 3-minute timer expiring, auto/unintended keycard pickup, hatch climb reach/reliability after a Virus escape, and wagons without roof geometry.
+3. Make PC, mobile/touch, and multiplayer (2–6+ players) state-safe using per-player/per-wagon server validation and clean UI resets.
+
+Second, upgrade gameplay enjoyment & tension:
+- Keep `Scanner` (1-line hotbar label) and physical `PurgeTool` (no dialogue ELIMINATE button).
+- Make deduction punchier: clearer manifest vs. ticket contradictions, subtle behavioral/audio Virus tells, a compact suspect pin/notebook tracker, and a high-stakes risk/reward loop (integrity hearts, 3-minute pressure clock, rare rooftop chase, locomotive finale, instant retry).
+
+Third, act as a real UI/UX designer (NOT just flat colored boxes):
+- Build a cohesive "Midnight Transit / Classified Casefile" UI system: layered dark glass surfaces, subtle inner borders/hairlines, corner brackets or ticket perforations, crisp typographic hierarchy, smooth tweens, adaptive center reticle, cancelable typewriter dialogue, an actual vintage-styled ticket card, compact scanner telemetry, and icon-based Integrity/Keycard/Timer HUD.
+- Keep all panels non-blocking and properly scaled/safe-zoned for both desktop and touch screens.
+
+Fourth, overhaul characters, animations, train craft, lighting, and audio:
+- Replace block figures with rigged, layered night-travel passengers (coats, hats, scarves, seated idles, suspicion twitches, roof-chase locomotion, glitch/dissolve VFX) with safe animation fallbacks and hard cleanup on wagon reset.
+- Upgrade the wagons, wall-mounted benches, gangway connectors, and roof deck into moody rolling stock with 2 ceiling lights per wagon (staggered flickers, blackouts, uneven relights) and zone-crossfaded rail audio (muffled *tk-tk-tk-tk* inside wagons; louder rail clatter, wind, and metal creaks on connectors and roof; restrained/ducked dark drone only on spikes/chases/finale).
+
+Edit the place directly in clean, testable passes, report any remaining Studio/AssetId manual steps, and verify zero red Output errors.
