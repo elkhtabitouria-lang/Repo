@@ -1,0 +1,17 @@
+The core blockout works (wagon, Ceiling Hatch up/down to roof, Exit Door, and gangway bridge between wagons). Don't worry about visual design/materials/colors yet—we'll polish the look last.
+
+First, do one quick layout tweak to the wagon template:
+- Rotate the seats so their backs sit flat against the left and right side walls, facing inward toward the center aisle (bench/subway style) instead of sticking out across the aisle. This opens up the middle walkway for gameplay.
+
+Then let's move straight into Milestone 2 (core Virus Detective gameplay):
+1. Build `ServerScriptService.PassengerGenerator` (ModuleScript) that spawns 3–5 simple blocky NPCs seated on those wall benches per wagon, randomly picks 1 to be a disguised Virus, and assigns each NPC:
+   - Name & seat number
+   - Ticket details (station boarded, stamp/code — Viruses have subtle typos/forged details)
+   - Dialogue answers (Viruses have a subtle lie/contradiction)
+   - Bio-Scanner readings (temperature & pulse — Viruses have abnormal/glitchy readings)
+   - A hidden `Suspicion` meter (with a ~15-20% chance to trigger the rare roof escape if cornered)
+2. Build a simple Dialogue + Ticket Inspection UI (`StarterGui`) triggered by a `ProximityPrompt` on each NPC.
+3. Build a `Bio-Scanner` tool in `StarterPack` that lets me inspect an NPC's temp/pulse and raises the Virus's suspicion.
+4. Build the `Eliminate` action so catching the real Virus dissolves it and drops the valid Ticket/Keycard to unlock the `ExitDoor`. Hitting an innocent human triggers an alarm/penalty.
+
+Keep everything modular, clean, and blockout-style so we can test the full detective loop right away.
