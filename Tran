@@ -1,0 +1,30 @@
+You are an expert Roblox Studio developer and Luau scripter. We are building a new Roblox game from a blank baseplate: a night-train mystery/survival game where the player is a Train Detective moving wagon by wagon to reach the locomotive.
+
+CORE CONCEPT & LOOP:
+- The train stays completely stationary in the workspace so physics never glitch. Speed is faked by scrolling outside scenery (tracks, poles, dark trees) backward past the windows, gangway bridge, and roof.
+- Every run spawns a randomized sequence of wagons from `ServerStorage.WagonTemplates` (no repeats in the same run).
+- Between every two wagons is an open connector bridge (gangway) where players can see the dark night rails moving underneath, hear loud rushing wind, and transition safely while the old wagon behind them deletes and the next random wagon loads ahead.
+- Inside each wagon are 3–5 NPC passengers. Secretly, 1 of them is a disguised Virus mimicking a human.
+- The Detective interacts with NPCs using:
+  1. Dialogue questions (Viruses have subtle lies/contradictions).
+  2. Ticket inspection (compare ticket details against the wagon manifest; Viruses have subtle typos/forged details).
+  3. A Bio-Scanner tool (reveals temperature and pulse; Viruses have abnormal/glitchy readings).
+- Eliminating the real Virus triggers a glitch/dissolve effect and drops a valid Ticket/Keycard needed to unlock the front ExitDoor to the gangway bridge.
+- Hitting an innocent human triggers an alarm and costs 1 integrity heart/badge.
+- RARE EVENT (~15-20% chance): When a Virus's hidden Suspicion meter hits max from being inspected, instead of waiting to be caught, it blows open the wagon's `CeilingHatch` and flees onto the `RoofArena`. The player follows through the hatch, chases it between roof waypoints while dealing with rushing wind/camera shake, catches it, and grabs the dropped ticket.
+
+IMPORTANT:
+- Build this from scratch starting from a blank baseplate using clean, modular Luau scripts (`ServerScript`, `ModuleScript`, `LocalScript`).
+- Do NOT try to build the lobby, difficulty selector, or TeleportService yet. Keep the architecture ready for a future Difficulty config (e.g., passing a `Difficulty` table for passenger count, Virus lie subtlety, and escape chance).
+- Keep all maps/parts simple and boxy for now (blockout style) so we can test fast.
+- Use `ProximityPrompt` for all NPC, hatch, item, and door interactions so it works on both PC and mobile.
+
+YOUR FIRST TASK:
+1. Give me the exact Roblox Studio Explorer folder structure (`Workspace`, `ReplicatedStorage`, `ServerStorage`, `ServerScriptService`, `StarterGui`, `StarterPack`).
+2. Give me a step-by-step setup guide for building our very first minimal test blockout on the baseplate: 1 reusable Wagon template (with `EntranceSpawn`, `ExitDoor`, `CeilingHatch`, `RoofArena`, and NPC seats), 1 Gangway Bridge, and basic night lighting/fog.
+3. Write the first 3 core modular scripts so we can test spawning a random wagon and scrolling the outside night tracks right away:
+   - `ReplicatedStorage.GameConfig` (ModuleScript with difficulty-ready settings)
+   - `ServerScriptService.RunManager` (spawns random wagons, handles seamless swap across the gangway bridge)
+   - `ServerScriptService.TrackScroller` (loops outside rails/poles/trees smoothly to fake train speed)
+
+Stop after this first milestone and wait for me to confirm it works in Studio before we write the PassengerGenerator, Bio-Scanner, Dialogue UI, and rare Roof Escape AI.
