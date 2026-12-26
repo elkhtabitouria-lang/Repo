@@ -1,0 +1,154 @@
+-- Japanese Night Car Hangout Map Generator
+-- Paste into Roblox Studio Command Bar and press Enter
+
+local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
+
+-- Clean up old version if re-running
+if Workspace:FindFirstChild("JapanCarHangout") then
+	Workspace.JapanCarHangout:Destroy()
+end
+
+local map = Instance.new("Folder")
+map.Name = "JapanCarHangout"
+map.Parent = Workspace
+
+local groundFolder = Instance.new("Folder", map); groundFolder.Name = "Ground"
+local propsFolder = Instance.new("Folder", map); propsFolder.Name = "Props"
+local lightsFolder = Instance.new("Folder", map); lightsFolder.Name = "Lights"
+local buildingsFolder = Instance.new("Folder", map); buildingsFolder.Name = "Buildings"
+
+local function makePart(parent, name, size, position, color, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Position = position
+	p.Anchored = true
+	p.Color = color
+	p.Material = material or Enum.Material.Concrete
+	p.Transparency = transparency or 0
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
+
+-- 1. Main Asphalt Deck (220x180)
+makePart(groundFolder, "MainAsphalt", Vector3.new(220, 2, 180), Vector3.new(0, 0, 0), Color3.fromRGB(36, 38, 42), Enum.Material.Asphalt)
+
+-- Perimeter Concrete Barrier Walls + Safety Railings
+local wallColor = Color3.fromRGB(130, 130, 135)
+local railColor = Color3.fromRGB(50, 52, 58)
+local walls = {
+	{Vector3.new(222, 4, 3), Vector3.new(0, 3, -90)},
+	{Vector3.new(222, 4, 3), Vector3.new(0, 3, 90)},
+	{Vector3.new(3, 4, 182), Vector3.new(-110, 3, 0)},
+	{Vector3.new(3, 4, 182), Vector3.new(110, 3, 0)},
+}
+for i, w in ipairs(walls) do
+	makePart(buildingsFolder, "Wall_"..i, w[1], w[2], wallColor, Enum.Material.Concrete)
+end
+
+-- Top metal safety rails along North/South walls
+for _, z in ipairs({-90, 90}) do
+	makePart(buildingsFolder, "RailTop", Vector3.new(220, 0.4, 0.4), Vector3.new(0, 7, z), railColor, Enum.Material.Metal)
+	for x = -100, 100, 20 do
+		makePart(buildingsFolder, "RailPost", Vector3.new(0.4, 2, 0.4), Vector3.new(x, 6, z), railColor, Enum.Material.Metal)
+	end
+end
+
+-- 2. Parking Lines (Two facing showcase rows + angled center lane)
+local lineColor = Color3.fromRGB(230, 230, 225)
+local stallSpacing = 16
+for x = -80, 80, stallSpacing do
+	-- North row
+	makePart(groundFolder, "LineN", Vector3.new(0.5, 0.08, 22), Vector3.new(x, 1.04, -55), lineColor, Enum.Material.SmoothPlastic)
+	-- South row
+	makePart(groundFolder, "LineS", Vector3.new(0.5, 0.08, 22), Vector3.new(x, 1.04, 55), lineColor, Enum.Material.SmoothPlastic)
+	-- Concrete wheel stops
+	makePart(propsFolder, "WheelStopN", Vector3.new(6, 0.5, 0.8), Vector3.new(x + 8, 1.25, -63), Color3.fromRGB(190, 185, 175), Enum.Material.Concrete)
+	makePart(propsFolder, "WheelStopS", Vector3.new(6, 0.5, 0.8), Vector3.new(x + 8, 1.25, 63), Color3.fromRGB(190, 185, 175), Enum.Material.Concrete)
+end
+
+-- Japanese Yellow Hazard Curb Strips near the showcase bay
+for x = -90, 90, 18 do
+	makePart(groundFolder, "YellowLine", Vector3.new(10, 0.09, 0.6), Vector3.new(x, 1.04, 0), Color3.fromRGB(235, 185, 45), Enum.Material.SmoothPlastic)
+end
+
+-- 3. Small Konbini / Vending Booth on the West Side
+local booth = makePart(buildingsFolder, "KonbiniBooth", Vector3.new(24, 14, 48), Vector3.new(-92, 8, 0), Color3.fromRGB(45, 48, 55), Enum.Material.Concrete)
+-- Glowing awning stripes (Classic clean Japanese convenience store vibe)
+makePart(buildingsFolder, "AwningWhite", Vector3.new(4, 3, 48), Vector3.new(-79, 12.5, 0), Color3.fromRGB(240, 240, 240), Enum.Material.SmoothPlastic)
+makePart(buildingsFolder, "AwningOrange", Vector3.new(4.1, 0.8, 48), Vector3.new(-79, 13.8, 0), Color3.fromRGB(255, 115, 25), Enum.Material.Neon)
+makePart(buildingsFolder, "AwningGreen", Vector3.new(4.1, 0.8, 48), Vector3.new(-79, 11.2, 0), Color3.fromRGB(30, 185, 95), Enum.Material.Neon)
+-- Glass front window
+makePart(buildingsFolder, "KonbiniGlass", Vector3.new(0.5, 8, 36), Vector3.new(-79.8, 5.5, 0), Color3.fromRGB(180, 225, 255), Enum.Material.Glass, 0.45)
+
+-- Japanese Vending Machines next to Konbini
+local vmColors = {Color3.fromRGB(220, 50, 50), Color3.fromRGB(45, 120, 220), Color3.fromRGB(240, 240, 245)}
+for i, col in ipairs(vmColors) do
+	local zPos = -32 + (i * 5)
+	makePart(propsFolder, "VendingMachine_"..i, Vector3.new(3, 7, 4), Vector3.new(-78, 4.5, zPos), col, Enum.Material.Metal)
+	local screen = makePart(lightsFolder, "VMScreen_"..i, Vector3.new(0.2, 4.5, 3.2), Vector3.new(-76.4, 5.2, zPos), Color3.fromRGB(255, 245, 220), Enum.Material.Neon)
+	local l = Instance.new("PointLight", screen)
+	l.Brightness = 1.4
+	l.Range = 18
+	l.Color = Color3.fromRGB(255, 245, 230)
+end
+
+-- 4. Minimalist Tokyo Streetlights
+local lampPositions = {
+	Vector3.new(-55, 1, -84), Vector3.new(0, 1, -84), Vector3.new(55, 1, -84),
+	Vector3.new(-55, 1, 84),  Vector3.new(0, 1, 84),  Vector3.new(55, 1, 84),
+}
+for i, pos in ipairs(lampPositions) do
+	makePart(lightsFolder, "LampPole_"..i, Vector3.new(0.8, 26, 0.8), pos + Vector3.new(0, 13, 0), Color3.fromRGB(40, 42, 48), Enum.Material.Metal)
+	local armDir = pos.Z < 0 and 4 or -4
+	local bulb = makePart(lightsFolder, "LampHead_"..i, Vector3.new(4, 0.6, 1.5), pos + Vector3.new(0, 26, armDir), Color3.fromRGB(255, 240, 210), Enum.Material.Neon)
+	local spot = Instance.new("SpotLight", bulb)
+	spot.Face = Enum.NormalId.Bottom
+	spot.Angle = 110
+	spot.Range = 60
+	spot.Brightness = 2.8
+	spot.Color = Color3.fromRGB(255, 232, 195)
+end
+
+-- 5. Raised Photo Showcase Spot (East Side)
+local stage = makePart(groundFolder, "PhotoStage", Vector3.new(28, 0.6, 20), Vector3.new(82, 1.3, 0), Color3.fromRGB(25, 25, 28), Enum.Material.SmoothPlastic)
+makePart(lightsFolder, "StageEdgeL", Vector3.new(28, 0.2, 0.3), Vector3.new(82, 1.65, -10), Color3.fromRGB(255, 255, 255), Enum.Material.Neon)
+makePart(lightsFolder, "StageEdgeR", Vector3.new(28, 0.2, 0.3), Vector3.new(82, 1.65, 10), Color3.fromRGB(255, 255, 255), Enum.Material.Neon)
+
+-- Spawn Location
+local spawn = Instance.new("SpawnLocation")
+spawn.Name = "MeetSpawn"
+spawn.Size = Vector3.new(8, 0.5, 8)
+spawn.Position = Vector3.new(-60, 1.2, 0)
+spawn.Anchored = true
+spawn.Transparency = 1
+spawn.CanCollide = false
+spawn.Parent = map
+
+-- 6. Night-Time Lighting Setup
+Lighting.Technology = Enum.Technology.Future
+Lighting.ClockTime = 21.5
+Lighting.Brightness = 1.2
+Lighting.Ambient = Color3.fromRGB(45, 50, 70)
+Lighting.OutdoorAmbient = Color3.fromRGB(55, 60, 85)
+Lighting.ExposureCompensation = 0.2
+
+-- Clean up old Atmosphere/ColorCorrection before adding
+for _, c in ipairs(Lighting:GetChildren()) do
+	if c:IsA("Atmosphere") or c:IsA("ColorCorrectionEffect") then c:Destroy() end
+end
+
+local atmo = Instance.new("Atmosphere", Lighting)
+atmo.Density = 0.32
+atmo.Color = Color3.fromRGB(30, 35, 55)
+atmo.Decay = Color3.fromRGB(15, 18, 28)
+
+local cc = Instance.new("ColorCorrectionEffect", Lighting)
+cc.Contrast = 0.1
+cc.Saturation = 0.12
+cc.TintColor = Color3.fromRGB(245, 245, 255)
+
+print("✅ Japan Car Hangout map generated in Workspace.JapanCarHangout!")
